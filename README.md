@@ -2,7 +2,7 @@
 
 本机 DeepSeek Harness（DSH）用到的自建技能，分散在几个仓库里，这里统一列个清单方便查找。
 
-共 **5 个仓库 / 5 个技能**（截至 2026-11-22）。点链接直接进仓库，安装命令可直接复制。
+共 **6 个仓库 / 6 个技能**（截至 2026-11-30）。点链接直接进仓库，安装命令可直接复制。
 
 ## 一览
 
@@ -13,6 +13,7 @@
 | **tcm-herb-formula** | 中药/方剂一站式速查 + 配伍检查 | [tcm-herb-formula-skill](https://github.com/tel9980/tcm-herb-formula-skill) | 公开 | Python |
 | **fupan-publish** | A股复盘稿成稿与发布流水线 | [fupan-publish-skill](https://github.com/tel9980/fupan-publish-skill) | 公开 | Python |
 | **ima-upload** | 把本机文件/目录/网页传到 ima 知识库 | [ima-upload-skill](https://github.com/tel9980/ima-upload-skill) | 公开 | Python |
+| **xiaohongshu-viral-notes** | 小红书爆款笔记：写稿/合规体检/数据复盘 | [xiaohongshu-viral-notes-skill](https://github.com/tel9980/xiaohongshu-viral-notes-skill) | 公开 | Python · MIT |
 
 ---
 
@@ -75,6 +76,20 @@ git clone https://github.com/tel9980/ima-upload-skill.git ~/.dsh/skills/ima-uplo
 
 > 只读的正文查询用左侧 ima 面板的 `ima_*` 工具；本技能负责写入与批量管理。
 
+## 6. xiaohongshu-viral-notes · 小红书爆款笔记
+
+**仓库**：<https://github.com/tel9980/xiaohongshu-viral-notes-skill>（公开，MIT）
+
+从 Brief → 选题 → 写稿 → 合规体检 → 数据复盘一条龙。零依赖脚本查字数/标签/违禁词、诊断低于基线的笔记（含收藏率/评论率）。不出封面图、不自动发布、不抓热榜（素材由用户提供）。
+
+```bash
+git clone https://github.com/tel9980/xiaohongshu-viral-notes-skill.git ~/.dsh/skills/xiaohongshu-viral-notes
+# 体检：python3 ~/.dsh/skills/xiaohongshu-viral-notes/scripts/check_note.py --file 笔记.md --niche 职场
+# 复盘：python3 ~/.dsh/skills/xiaohongshu-viral-notes/scripts/analyze_performance.py --csv data.csv
+```
+
+> 注：本技能另有 gitcode 镜像 `tel9980/xiaohongshu-viral-notes`（v1.1.0，未随本地 v1.2.0 更新），以 GitHub 版本为准。
+
 ---
 
 ## 通用安装说明
@@ -82,7 +97,7 @@ git clone https://github.com/tel9980/ima-upload-skill.git ~/.dsh/skills/ima-uplo
 DSH 技能目录是 `~/.dsh/skills/<技能名>/`，把仓库 clone 到对应目录即可，装完**不用重启 DSH**，下次对话自动出现在技能目录。
 
 - stock-factpack 在私有 monorepo 里，用仓库自带的 `install.sh`（会同时装全局指令与技能）。
-- 其余四个是独立仓库，clone 到 `~/.dsh/skills/` 下对应名字即可。
+- 其余五个是独立仓库，clone 到 `~/.dsh/skills/` 下对应名字即可。
 - 所有脚本都是 **Python 3 + 标准库，零第三方依赖**。
 
 ## 维护
