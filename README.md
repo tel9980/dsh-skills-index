@@ -2,7 +2,7 @@
 
 本机 DeepSeek Harness（DSH）用到的自建技能，分散在几个仓库里，这里统一列个清单方便查找。
 
-共 **6 个仓库 / 6 个技能**（截至 2026-11-30）。点链接直接进仓库，安装命令可直接复制。
+共 **7 个仓库 / 7 个技能**（截至 2026-12-07）。点链接直接进仓库，安装命令可直接复制。
 
 ## 一览
 
@@ -14,6 +14,7 @@
 | **fupan-publish** | A股复盘稿成稿与发布流水线 | [fupan-publish-skill](https://github.com/tel9980/fupan-publish-skill) | 公开 | Python |
 | **ima-upload** | 把本机文件/目录/网页传到 ima 知识库 | [ima-upload-skill](https://github.com/tel9980/ima-upload-skill) | 公开 | Python |
 | **xiaohongshu-viral-notes** | 小红书爆款笔记：写稿/合规体检/数据复盘 | [xiaohongshu-viral-notes-skill](https://github.com/tel9980/xiaohongshu-viral-notes-skill) | 公开 | Python · MIT |
+| **github2atomgit** | GitHub 仓库镜像同步到 AtomGit(GitCode) | [github2atomgit-skill](https://github.com/tel9980/github2atomgit-skill) | 公开 | Python |
 
 ---
 
@@ -92,12 +93,31 @@ git clone https://github.com/tel9980/xiaohongshu-viral-notes-skill.git ~/.dsh/sk
 
 ---
 
+## 7. github2atomgit · GitHub 仓库镜像到 AtomGit
+
+**仓库**：<https://github.com/tel9980/github2atomgit-skill>（公开）
+
+把 GitHub 仓库连代码带 git 历史，完整镜像到 AtomGit(GitCode)。自动建仓、保留分支/tag/历史、支持增量更新；零第三方依赖，复用本机已有的 GitHub 凭证与 AtomGit token（自动从父进程环境读取，不用手动配 key）。只做 git 仓库镜像，不搬 issue/PR/Wiki。
+
+```bash
+git clone https://github.com/tel9980/github2atomgit-skill.git ~/.dsh/skills/github2atomgit
+G2A=~/.dsh/skills/github2atomgit/scripts/g2a.py
+python3 $G2A check                          # 体检两侧凭证
+python3 $G2A sync tel9980/dsh-skills-index  # 首次镜像（不存在自动建仓）
+python3 $G2A update dsh-skills-index        # 增量更新
+python3 $G2A list                           # 看同步状态
+```
+
+> 关键坑：GitCode 开着本机 http 代理会报 `HTTP Basic: Access denied`，脚本推送时自动关代理。
+
+---
+
 ## 通用安装说明
 
 DSH 技能目录是 `~/.dsh/skills/<技能名>/`，把仓库 clone 到对应目录即可，装完**不用重启 DSH**，下次对话自动出现在技能目录。
 
 - stock-factpack 在私有 monorepo 里，用仓库自带的 `install.sh`（会同时装全局指令与技能）。
-- 其余五个是独立仓库，clone 到 `~/.dsh/skills/` 下对应名字即可。
+- 其余六个是独立仓库，clone 到 `~/.dsh/skills/` 下对应名字即可。
 - 所有脚本都是 **Python 3 + 标准库，零第三方依赖**。
 
 ## 维护
