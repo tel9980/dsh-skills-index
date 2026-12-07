@@ -2,7 +2,7 @@
 
 本机 DeepSeek Harness（DSH）用到的自建技能，分散在几个仓库里，这里统一列个清单方便查找。
 
-共 **7 个仓库 / 7 个技能**（截至 2026-12-07）。点链接直接进仓库，安装命令可直接复制。
+共 **7 个仓库 / 7 个技能**（截至 2026-12-07）。点链接直接进仓库，安装命令可直接复制。**所有公开仓库同时镜像在 AtomGit(GitCode)**，国内访问更快，地址见「AtomGit 镜像」一节。
 
 ## 一览
 
@@ -15,6 +15,24 @@
 | **ima-upload** | 把本机文件/目录/网页传到 ima 知识库 | [ima-upload-skill](https://github.com/tel9980/ima-upload-skill) | 公开 | Python |
 | **xiaohongshu-viral-notes** | 小红书爆款笔记：写稿/合规体检/数据复盘 | [xiaohongshu-viral-notes-skill](https://github.com/tel9980/xiaohongshu-viral-notes-skill) | 公开 | Python · MIT |
 | **github2atomgit** | GitHub 仓库镜像同步到 AtomGit(GitCode) | [github2atomgit-skill](https://github.com/tel9980/github2atomgit-skill) | 公开 | Python |
+
+## AtomGit（GitCode）镜像
+
+国内访问 GitHub 慢的话，用下面的镜像地址，内容完全一致（含 git 历史）：
+
+| 技能 | AtomGit 镜像 |
+|---|---|
+| github-to-cloudflare | https://gitcode.com/tel9980/github-to-cloudflare-skill |
+| tcm-herb-formula | https://gitcode.com/tel9980/tcm-herb-formula-skill |
+| fupan-publish | https://gitcode.com/tel9980/fupan-publish-skill |
+| ima-upload | https://gitcode.com/tel9980/ima-upload-skill |
+| xiaohongshu-viral-notes | https://gitcode.com/tel9980/xiaohongshu-viral-notes-skill |
+| github2atomgit | https://gitcode.com/tel9980/github2atomgit-skill |
+| dsh-skills-index（本索引） | https://gitcode.com/tel9980/dsh-skills-index |
+
+> stock-factpack 在私有仓库，未镜像。
+> 镜像更新：让 DSH 说一句「更新 AtomGit 上的 XX 镜像」，或跑
+> `python3 ~/.dsh/skills/github2atomgit/scripts/g2a.py update XX`。
 
 ---
 
@@ -89,7 +107,7 @@ git clone https://github.com/tel9980/xiaohongshu-viral-notes-skill.git ~/.dsh/sk
 # 复盘：python3 ~/.dsh/skills/xiaohongshu-viral-notes/scripts/analyze_performance.py --csv data.csv
 ```
 
-> 注：本技能另有 gitcode 镜像 `tel9980/xiaohongshu-viral-notes`（v1.1.0，未随本地 v1.2.0 更新），以 GitHub 版本为准。
+> 注：旧的 gitcode 仓 `tel9980/xiaohongshu-viral-notes` 停在 v1.1.0，别用；v1.2.0 的镜像是 `tel9980/xiaohongshu-viral-notes-skill`，见上文「AtomGit 镜像」。
 
 ---
 
@@ -123,7 +141,7 @@ DSH 技能目录是 `~/.dsh/skills/<技能名>/`，把仓库 clone 到对应目�
 ## 维护
 
 - 新增技能：在对应仓库开发 → 推到 GitHub → 回到本索引加一行。
-- 更新索引：直接改本 README 后 push。
+- 更新索引：改完本 README 先 push，再跑 `python3 ~/.dsh/skills/github2atomgit/scripts/g2a.py update dsh-skills-index`（或让 DSH 说「更新 AtomGit 上的 dsh-skills-index 镜像」）把镜像同步过去。
 - 本索引只放链接和说明，不放技能正文。
 
 ## 免责
