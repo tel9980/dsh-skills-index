@@ -2,7 +2,7 @@
 
 本机 DeepSeek Harness（DSH）用到的自建技能，分散在几个仓库里，这里统一列个清单方便查找。
 
-共 **7 个仓库 / 7 个技能**（截至 2026-12-07）。点链接直接进仓库，安装命令可直接复制。**所有公开仓库同时镜像在 AtomGit(GitCode)**，国内访问更快，地址见「AtomGit 镜像」一节。
+共 **8 个仓库 / 8 个技能**（截至 2026-12-17）。点链接直接进仓库，安装命令可直接复制。**所有公开仓库同时镜像在 AtomGit(GitCode)**，国内访问更快，地址见「AtomGit 镜像」一节。
 
 ## 一览
 
@@ -15,6 +15,7 @@
 | **ima-upload** | 把本机文件/目录/网页传到 ima 知识库 | [ima-upload-skill](https://github.com/tel9980/ima-upload-skill) | 公开 | Python |
 | **xiaohongshu-viral-notes** | 小红书爆款笔记：写稿/合规体检/数据复盘 | [xiaohongshu-viral-notes-skill](https://github.com/tel9980/xiaohongshu-viral-notes-skill) | 公开 | Python · MIT |
 | **github2atomgit** | GitHub 仓库镜像同步到 AtomGit(GitCode) | [github2atomgit-skill](https://github.com/tel9980/github2atomgit-skill) | 公开 | Python |
+| **cloud-drive-bridge** | 在聊天框里操作 115 / 天翼云盘文件 | [cloud-drive-bridge-skill](https://github.com/tel9980/cloud-drive-bridge-skill) | 公开 | Python + Node |
 
 ## AtomGit（GitCode）镜像
 
@@ -28,13 +29,12 @@
 | ima-upload | https://gitcode.com/tel9980/ima-upload-skill |
 | xiaohongshu-viral-notes | https://gitcode.com/tel9980/xiaohongshu-viral-notes-skill |
 | github2atomgit | https://gitcode.com/tel9980/github2atomgit-skill |
+| cloud-drive-bridge | https://gitcode.com/tel9980/cloud-drive-bridge-skill |
 | dsh-skills-index（本索引） | https://gitcode.com/tel9980/dsh-skills-index |
 
 > stock-factpack 在私有仓库，未镜像。
 > 镜像更新：让 DSH 说一句「更新 AtomGit 上的 XX 镜像」，或跑
 > `python3 ~/.dsh/skills/github2atomgit/scripts/g2a.py update XX`。
-
----
 
 ## 1. stock-factpack · 股票事实包
 
@@ -130,13 +130,34 @@ python3 $G2A list                           # 看同步状态
 
 ---
 
+## 8. cloud-drive-bridge · 在聊天框里操作网盘文件
+
+**仓库**：<https://github.com/tel9980/cloud-drive-bridge-skill>（公开）
+
+让 DSH 助手在对话里列目录、读文档、搜索、上传、写回网盘文件。支持 **115 网盘**、**天翼云盘**，另带一个内置 `demo` 演示盘可零凭证试用。采用本地 HTTP 桥接：Cookie 只留在你自己电脑的服务里，不进模型、不进对话。提供 6 个工具：`cloud_drive_status` / `list` / `read` / `search` / `upload` / `write`。
+
+```bash
+git clone https://github.com/tel9980/cloud-drive-bridge-skill.git ~/.dsh/skills/cloud-drive-bridge
+cd ~/.dsh/skills/cloud-drive-bridge
+bash scripts/install_deps.sh              # 装 py115 + oss2 到 scripts/vendor（demo 可跳过）
+cp config.example.json config.json        # 填 Cookie；demo 留默认即可
+python3 scripts/bridge_server.py          # 起服务，保持开着
+# 再在 DSH 里安装 bundle：plugin_manager({action:'install_bundle', target:'~/.dsh/skills/cloud-drive-bridge'})
+# 并把 cordis.patch.yml 的 customSkillDirs 改成实际绝对路径
+```
+
+> 依赖不进 git：由 `scripts/install_deps.sh` 现场生成 `scripts/vendor/`，含 py115 的 Python 3.11 兼容补丁。插件对非 2xx 会在 catch 路径丢必填字段，故桥接服务一律返回 HTTP 200、错误放 JSON 的 `error`。详见仓库 `docs/DETAIL.md`。
+
+---
+
 ## 通用安装说明
 
 DSH 技能目录是 `~/.dsh/skills/<技能名>/`，把仓库 clone 到对应目录即可，装完**不用重启 DSH**，下次对话自动出现在技能目录。
 
 - stock-factpack 在私有 monorepo 里，用仓库自带的 `install.sh`（会同时装全局指令与技能）。
-- 其余六个是独立仓库，clone 到 `~/.dsh/skills/` 下对应名字即可。
+- 其余七个是独立仓库，clone 到 `~/.dsh/skills/` 下对应名字即可。
 - 所有脚本都是 **Python 3 + 标准库，零第三方依赖**。
+- cloud-drive-bridge 是 Python + Node 混合：Python 桥接服务的 py115/oss2 依赖由 `install_deps.sh` 现场装到 vendor，不预置在 git 里；Node 部分是原生 DSH bundle。
 
 ## 维护
 
