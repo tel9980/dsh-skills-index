@@ -16,7 +16,7 @@
 | **xiaohongshu-viral-notes** | 小红书爆款笔记：写稿/合规体检/数据复盘 | [xiaohongshu-viral-notes-skill](https://github.com/tel9980/xiaohongshu-viral-notes-skill) | 公开 | Python · MIT |
 | **github2atomgit** | GitHub 仓库镜像同步到 AtomGit(GitCode) | [github2atomgit-skill](https://github.com/tel9980/github2atomgit-skill) | 公开 | Python |
 | **cloud-drive-bridge** | 在聊天框里操作 115 / 天翼云盘文件 | [cloud-drive-bridge-skill](https://github.com/tel9980/cloud-drive-bridge-skill) | 公开 | Python + Node |
-| **xiaobai-write** | 小白写小说总入口：找题材/拆书/开书/写章/审稿/去AI味/存网盘 | [xiaobai-write-skill](https://github.com/tel9980/xiaobai-write-skill) | 公开 | Markdown · MIT |
+| **xiaobai-write** | 小白写小说总入口：找题材/拆书/开书/写章/审稿/去AI味/存网盘（已内含 oh-story 14 个 skill） | [xiaobai-write-skill](https://github.com/tel9980/xiaobai-write-skill) | 公开 | Markdown + JS · MIT |
 
 ## AtomGit（GitCode）镜像
 
@@ -156,14 +156,16 @@ python3 scripts/bridge_server.py          # 起服务，保持开着
 
 **仓库**：<https://github.com/tel9980/xiaobai-write-skill>（公开，MIT）
 
-给写作小白的一句话入口：说「帮我写一本小说」「最近什么题材火」「这段太 AI 了」就行，它先问最多 3 件事（长短篇 / 平台 / 稿子放哪），再在后台调度 oh-story 的 14 个写作技能、热点调研和网盘工具，全程只用免费件。回复里不出现脚本名、字段名和技术术语。
+给写作小白的一句话入口：说「帮我写一本小说」「最近什么题材火」「这段太 AI 了」就行，它先问最多 3 件事（长短篇 / 平台 / 稿子放哪），再在后台调度 14 个写作技能、热点调研和网盘工具，全程只用免费件。回复里不出现脚本名、字段名和技术术语。
+
+仓库里已经打包了 15 个 skill：总入口 `xiaobai-write` + [oh-story](https://github.com/zenstory-ai/oh-story) v0.14.0 的 14 个 skill（MIT，许可证见 `LICENSE-oh-story`）。本地在 oh-story 上加了「审核校正（先审后校，改完复检）」：短篇交付前、长篇单章落稿与改稿后都先过一遍事实/算术/一致性/AI 腔自查再复检。
 
 ```bash
 git clone https://github.com/tel9980/xiaobai-write-skill.git ~/.agents/xiaobai-write-skill
-ln -s ~/.agents/xiaobai-write-skill/skills/xiaobai-write ~/.agents/skills/xiaobai-write
+bash ~/.agents/xiaobai-write-skill/install.sh    # 把 skills/ 下 15 个目录软链到 ~/.agents/skills/
 ```
 
-依赖（单独装）：[oh-story](https://github.com/zenstory-ai/oh-story) v0.14.0 的 14 个 skill、`last30days`、[cloud-drive-bridge](https://github.com/tel9980/cloud-drive-bridge-skill)。DSH 里没有 oh-story 的 hooks 和 7 个分工助手，「先大纲后正文」等流程由本技能自己守。
+还要单独装的两件（可选，不装也能用主线）：`last30days`、[cloud-drive-bridge](https://github.com/tel9980/cloud-drive-bridge-skill)。DSH 里没有 oh-story 的 hooks 和 7 个分工助手，「先大纲后正文」等流程由本技能自己守。
 
 ---
 
@@ -173,8 +175,8 @@ DSH 技能目录是 `~/.dsh/skills/<技能名>/`，把仓库 clone 到对应目�
 
 - stock-factpack 在私有 monorepo 里，用仓库自带的 `install.sh`（会同时装全局指令与技能）。
 - 其余八个是独立仓库，clone 到 `~/.dsh/skills/` 或 `~/.agents/skills/` 下对应名字即可（DSH 两个目录都扫）。
-- xiaobai-write 只放一个 `SKILL.md`，本身没有脚本，装法见第 9 节。
-- 所有脚本都是 **Python 3 + 标准库，零第三方依赖**。
+- xiaobai-write 仓库自带 `install.sh`，一次把 15 个 skill 软链到位，装法见第 9 节。
+- 大部分脚本是 **Python 3 + 标准库，零第三方依赖**；xiaobai-write 里打包的 oh-story 技能带 Node 脚本（需 Node 18+）。
 - cloud-drive-bridge 是 Python + Node 混合：Python 桥接服务的 py115/oss2 依赖由 `install_deps.sh` 现场装到 vendor，不预置在 git 里；Node 部分是原生 DSH bundle。
 
 ## 维护
