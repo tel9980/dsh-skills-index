@@ -176,7 +176,7 @@ DSH 技能目录是 `~/.dsh/skills/<技能名>/`，把仓库 clone 到对应目�
 - stock-factpack 在私有 monorepo 里，用仓库自带的 `install.sh`（会同时装全局指令与技能）。
 - 其余八个是独立仓库，clone 到 `~/.dsh/skills/` 或 `~/.agents/skills/` 下对应名字即可（DSH 两个目录都扫）。
 - xiaobai-write 仓库自带 `install.sh`，一次把 15 个 skill 软链到位，装法见第 9 节。
-- 大部分脚本是 **Python 3 + 标准库，零第三方依赖**；xiaobai-write 里打包的 oh-story 技能带 Node 脚本（需 Node 18+）。
+- 大部分脚本是 **Python 3 + 标准库，零第三方依赖**；xiaobai-write 里打包的 oh-story 技能带 Node 脚本（需 Node，建议 18+）。
 - cloud-drive-bridge 是 Python + Node 混合：Python 桥接服务的 py115/oss2 依赖由 `install_deps.sh` 现场装到 vendor，不预置在 git 里；Node 部分是原生 DSH bundle。
 
 ## 维护
